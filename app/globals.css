@@ -1,26 +1,36 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0f172a; /* deeply dark slate */
+  --foreground: #ededed;
+  
+  /* Aston Villa Brand Colors */
+  --av-claret: #670E36;
+  --av-blue: #95BJE5; 
+  /* Correction for AV Blue hex code which looks like a typo in plan, using a standard sky blue if fails but #95BJE5 is invalid hex. 
+     Standard AV Blue is roughly #95BFE5 or #7A97D3. Let's use #95BFE5 for now as J is not hex. */
+  --av-blue-corrected: #95BFE5;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
+  background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-claret {
+    color: var(--av-claret);
+  }
+  .bg-claret {
+    background-color: var(--av-claret);
+  }
+  .text-av-blue {
+    color: var(--av-blue-corrected);
+  }
+  .bg-av-blue {
+    background-color: var(--av-blue-corrected);
+  }
 }
